@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="preload" href="../WebM%20Files/CountDownNumbers.webm" as="video" type="video/webm">
+<link rel="preload" href="../WebM Files/Text.webm" as="video" type="video/webm">
+<link rel="preload" href="../WebM%20Files/Fire.webm" as="video" type="video/webm">
+<meta charset="UTF-8">
+<title>2027 New Year Countdown</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto Condensed", sans-serif;
+}
+
+#bgVideo,
+#textVideo,
+#fireVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -2;
+    transition: opacity 500ms ease;
+}
+
+#textVideo {
+    z-index: -1;
+}
+
+#fireVideo {
+    z-index: -1;
+}
+
+#bgVideo {
+    display: none;
+}
+
+#textVideo,
+#fireVideo {
+    display: none;
+    opacity: 0;
+}
+
+#bgImage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -3;
+}
+
+/* DARK OVERLAY */
+/* .overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(238, 237, 234, 0.075);
+    z-index: -1;
+}
+*/
+
+/* PAGE CENTERING */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #161616;
+}
+
+/* CONTENT */
+.container {
+    text-align: center;
+    padding: 20px;
+    margin-top: 60px;
+    margin-bottom: 30px;
+}
+
+/* LOGO */
+/* #companyLogo {
+    position: flex;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(120px, 20vw, 260px);
+    z-index: 1;
+} */
+
+.logo{
+    position: fixed;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+}
+
+#companyLogo{
+    width: clamp(120px, 20vw, 260px);
+}
+
+/* TITLE */
+h1 {
+    font-size: clamp(60px, 6vw, 80px);
+    margin: 5px 0 10px;
+    letter-spacing: 4px;
+    transition: opacity 500ms ease;
+}
+
+/* COUNTDOWN */
+.countdown {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 1.2vw, 20px);
+    width: 100%;
+    transition: opacity 500ms ease;
+}
+
+.time-box {
+    /*container-type: inline-size;*/
+    background: rgba(255,255,255,0.12);
+    padding: clamp(20px, 3vw, 58px) clamp(12px, 2.5vw, 40px);
+    border-radius: 16px;
+    min-width: 160px;
+}
+
+.number {
+    font-family: "Roboto Condensed", sans-serif;
+    font-size: clamp(80px, 12vw, 220px);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.label {
+    font-size: clamp(16px, 2vw, 24px);
+    margin-top: 10px;
+    opacity: 0.8;
+}
+
+.colon {
+    font-size: clamp(50px, 8vw, 130px);
+    font-weight: bold;
+    margin-top: 0px;
+}
+
+/* FULLSCREEN BUTTON */
+#fullscreenBtn {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    font-size: 16px;
+    padding: 12px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    background: rgba(61, 31, 10, 0.37);
+    color: rgba(228, 226, 226, 0.178);
+    font-weight: bold;
+}
+#fullscreenBtn:hover {
+    color: rgba(241, 196, 175, 0.767);
+    /*transform: scale(1.08);*/
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND IMAGE -->
+<img id="bgImage" src="bg2027.jpg" alt="">
+
+<video id="bgVideo" muted playsinline preload="auto">
+    <source src="../WebM%20Files/CountDownNumbers.webm" type="video/webm">
+</video>
+
+<video id="textVideo" muted playsinline preload="auto" loop>
+    <source src="../WebM%20Files/Text.webm" type="video/webm">
+</video>
+
+<video id="fireVideo" muted playsinline preload="auto" loop>
+    <source src="../WebM%20Files/Fire.webm" type="video/webm">
+</video>
+
+<div class="overlay"></div>
+
+<div class="logo">
+    <img src="Logo.png" alt="Logo" id="companyLogo">
+</div>
+
+<div class="container">
+    <h1 id="title">2027 NEW YEAR<br>COUNTDOWN</h1>
+
+    <div class="countdown" id="countdown">
+        <div class="time-box">
+            <div class="number" id="days">0</div>
+            <div class="label">DAY/S</div>
+        </div>
+        <div class="colon">:</div>
+
+        <div class="time-box">
+            <div class="number" id="hours">00</div>
+            <div class="label">HOURS</div>
+        </div>
+        <div class="colon">:</div>
+
+        <div class="time-box">
+            <div class="number" id="minutes">00</div>
+            <div class="label">MINUTES</div>
+        </div>
+        <div class="colon">:</div>
+
+        <div class="time-box">
+            <div class="number" id="seconds">00</div>
+            <div class="label">SECONDS</div>
+        </div>
+    </div>
+</div>
+
+<button id="fullscreenBtn" onclick="toggleFullScreen()">⛶ Full Screen</button>
+
+<script>
+
+// TEST MODE: set the countdown target a short time from now.
+// Use the 5-second line below for a quicker test, or the calendar-based line
+// farther down for the real New Year countdown.
+//const targetTimeUTC = Date.now() + 5 * 1000;
+const targetTimeUTC = Date.now() + 15 * 1000;
+
+// REAL COUNTDOWN EXAMPLE (January 1, 2027 at midnight in UTC+8 / Manila).
+//const targetTimeUTC = Date.UTC(2026, 11, 31, 16, 0, 0);
+
+// Cache the page elements that the countdown and video sequence will update.
+const countdownEl = document.getElementById("countdown");
+const titleEl = document.getElementById("title");
+
+const bgVideo = document.getElementById("bgVideo");
+const textVideo = document.getElementById("textVideo");
+const fireVideo = document.getElementById("fireVideo");
+
+// When the countdown-number video ends, fade it out and show the looping
+// text and fire videos. The short delay matches the CSS fade transition.
+bgVideo.addEventListener("ended", () => {
+    bgVideo.style.opacity = "0";
+    setTimeout(() => {
+        bgVideo.style.display = "none";
+        textVideo.style.display = "block";
+        fireVideo.style.display = "block";
+        requestAnimationFrame(() => {
+            textVideo.style.opacity = "1";
+            fireVideo.style.opacity = "1";
+        });
+        textVideo.play().catch(error => console.warn("Text video playback failed:", error));
+        fireVideo.play().catch(error => console.warn("Fire video playback failed:", error));
+    }, 500);
+});
+
+// Refresh the countdown once per second. The function is also called once
+// at the bottom of the script so the page shows a value immediately.
+const countdownInterval = setInterval(updateCountdown, 1000);
+
+
+// Calculate the remaining time, update each displayed unit, and start the
+// video sequence during the final 11 seconds.
+function updateCountdown() {
+    const now = Date.now();
+    const diff = targetTimeUTC - now;
+
+    if (diff <= 11 * 1000) {
+        // Stop the timer and fade out the title and numbers before playback.
+        clearInterval(countdownInterval);
+        countdownEl.style.opacity = "0";
+        titleEl.style.opacity = "0";
+        setTimeout(() => {
+            countdownEl.style.display = "none";
+            bgVideo.style.display = "block";
+            bgVideo.play().catch(error => console.warn("Video playback failed:", error));
+        }, 500);
+        return;
+    }
+
+    // Convert the remaining milliseconds into days, hours, minutes, and
+    // seconds. Hours, minutes, and seconds are padded to two digits.
+    document.getElementById("days").textContent =
+        Math.floor(diff / (1000 * 60 * 60 * 24));
+    document.getElementById("hours").textContent =
+        Math.floor((diff / (1000 * 60 * 60)) % 24).toString().padStart(2, "0");
+    document.getElementById("minutes").textContent =
+        Math.floor((diff / (1000 * 60)) % 60).toString().padStart(2, "0");
+    document.getElementById("seconds").textContent =
+        Math.floor((diff / 1000) % 60).toString().padStart(2, "0");
+
+}
+
+
+// Toggle browser fullscreen mode: enter it when the page is not fullscreen,
+// or leave fullscreen when it already is.
+function toggleFullScreen() {
+    if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+
+updateCountdown();
+</script>
+
+</body>
+</html>
+
