@@ -25,18 +25,6 @@
     z-index: -3;
 }
 
-/* DARK OVERLAY */
-/* .overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(238, 237, 234, 0.075);
-    z-index: -1;
-}
-*/
-
 /* PAGE CENTERING */
 body {
     min-height: 100vh;
@@ -83,6 +71,7 @@ h1 {
     font-size: clamp(60px, 6vw, 80px);
     margin: 5px 0 10px;
     letter-spacing: 4px;
+    transition: opacity 500ms ease;
 }
 
 /* COUNTDOWN */
@@ -94,20 +83,20 @@ h1 {
     align-items: center;
     gap: clamp(8px, 1.2vw, 20px);
     width: 100%;
+    transition: opacity 500ms ease;
 }
 
 .time-box {
     /*container-type: inline-size;*/
-    background: rgba(240, 234, 187, 0.527);
-    border: 2.5px solid rgb(18, 80, 38);
-    padding: clamp(10px, 3vw, 58px) clamp(12px, 2.5vw, 40px);
+    background: rgba(255,255,255,0.12);
+    padding: clamp(20px, 3vw, 58px) clamp(12px, 2.5vw, 40px);
     border-radius: 16px;
     min-width: 160px;
 }
 
 .number {
     font-family: "Roboto Condensed", sans-serif;
-    font-size: clamp(120px, 8vw, 300px);
+    font-size: clamp(80px, 12vw, 220px);
     font-weight: bold;
     line-height: 1.2;
 }
@@ -119,7 +108,7 @@ h1 {
 }
 
 .colon {
-    font-size: clamp(120px, 8vw, 300px);
+    font-size: clamp(50px, 8vw, 130px);
     font-weight: bold;
     margin-top: 0px;
 }
@@ -149,8 +138,6 @@ h1 {
 
 <!-- BACKGROUND IMAGE -->
 <img id="bgImage" src="bg2027.jpg" alt="">
-
-<div class="overlay"></div>
 
 <div class="logo">
     <img src="Logo.png" alt="Logo" id="companyLogo">
@@ -189,24 +176,13 @@ h1 {
 
 <script>
 
-// TEST MODE: set the countdown target a short time from now.
-// Use the 5-second line below for a quicker test, or the calendar-based line
-// farther down for the real New Year countdown.
-//const targetTimeUTC = Date.now() + 5 * 1000;
-//const targetTimeUTC = Date.now() + 15 * 1000;
-
-// REAL COUNTDOWN EXAMPLE (January 1, 2027 at midnight in UTC+8 / Manila).
-const targetTimeUTC = new Date("2027-01-01T00:00:00+08:00").getTime(); //corrected time
-
-// Refresh the countdown once per second and leave it at zero after it ends.
+const targetTimeUTC = new Date("2027-01-01T00:00:00+08:00").getTime();
 const countdownInterval = setInterval(updateCountdown, 1000);
 
 function updateCountdown() {
     const now = Date.now();
     const diff = Math.max(0, targetTimeUTC - now);
 
-    // Convert the remaining milliseconds into days, hours, minutes, and
-    // seconds. Hours, minutes, and seconds are padded to two digits.
     document.getElementById("days").textContent =
         Math.floor(diff / (1000 * 60 * 60 * 24));
     document.getElementById("hours").textContent =
@@ -215,9 +191,7 @@ function updateCountdown() {
         Math.floor((diff / (1000 * 60)) % 60).toString().padStart(2, "0");
     document.getElementById("seconds").textContent =
         Math.floor((diff / 1000) % 60).toString().padStart(2, "0");
-
     if (diff === 0) clearInterval(countdownInterval);
-
 }
 
 
@@ -237,4 +211,3 @@ updateCountdown();
 
 </body>
 </html>
-
